@@ -1,0 +1,37 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  
+  flyway:
+    enabled: true
+    validate-on-migrate: true
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: native
+  tomcat:
+    remoteip:
+      remote-ip-header: x-forwarded-for
+      protocol-header: x-forwarded-proto
+
+logging:
+  level:
+    com.typebot: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
+  file:
+    name: /var/log/typebot/application.log
+
+typebot:
+  features:
+    billing:
+      enabled: true
+    analytics:
+      enabled: true
+  
+  limits:
+    rate-limit:
+      requests-per-minute: 60
